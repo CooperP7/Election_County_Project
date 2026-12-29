@@ -32,7 +32,18 @@
 
 ## 1. Project Overview
 
-FILL IN
+I have always been a fan of election results and the mapping that goes into displaying all of the votes coming in. I figured I would do a project that utilized historical results as well as statistics for demographics across US counties and try to connect and find relationships between these two buckets of data. In this way, the "recommendation" aspect of this project would be insights about how to win elections, who to pander to, etc. 
+I first worked on finding the data to work with, finding a dataset from MIT that came from electiondata.dev. This dataset has entries for every county, major candidate, and voting totals of those between 2000 and 2024 in US elections. This dataset turned out to work quite well. I simplified it and cleaned it, fixing and standardizing county codes, deleting useless duplicates, consolidating all the different voting methods, making a more simplified final table. I then did some EDA queries, examining votes by party, votes by county, changes across election cycles, and creating a final table that we went on to use later that had just the major parties and their vote shares by election by county. This way we were able to create visuals and tables displaying margins of votes by county as well as swing in votes in each election cycle (how much are county politics changing). 
+The second dataset I found was via the official census api, which uses the American Community Survey data. I used the 2024 data specifically in order to connect it with the election data from just 2024. I used several variables from this, like income, age, poverty, education, foreign born percentages. I made a dataframe out of this. 
+I finally combined the election and demographic data in the final notebook and repeated the process, cleaning and consolidating the table before querying it for visuals in Matplotlib and useful tables. I mainly queried for connections between demographic variables and election results (how does education connect to political affiliations? income? age? etc.). I did this via scatter plots and correlation coefficients. This way, politicians can use this data to ponder about how to campaign and who to try to appeal to. I also studied counties specifically, determining what distinguishes demographics in counties that are blue or red. I also used a linear regression to see what counties went against the predicted political shares the most, which can tell us a lot too. I also explored demographic statistics statewide, as presidential elections are ultimately state battles. 
+I then brought this data into Tableau, where I created maps to plot vote shares and swing by election cycle, as well as a map and scatterplot for 2024 demographics. I created more visuals too in Tableau for further EDA. These can be found on the final dashboard.  
+
+All this code and implementation can be found in the python and dashboard sections. 
+
+I expand on these in the insights section, so I highly recommend looking at full explanations there, but I found the following takeaways: 1. Politicians need to start trying to win over groups not typically associated with their parties if they want to win. 2. It has been said before, but more educated folks are almost always more "blue" or Democratic 3. Immigrants and people of color have a huge effect politically in the US, and this will only become more present over time. 3. Certain demographics are highly associated with parties, with younger, wealthier, more educated, less white folks typically Democratic and the reverse for Republicans. This is a reflection of the urban-rural divide politically in the US. 4. I also saw swings with demographic variables with each other (like how foreigners are more educated e.g.). 
+
+This project was perhaps the most insightful, most thorough, and most interesting of the data projects I have done. It took a lot of work and taught me a lot, especially about Pandas and Matplotlib. 
+
 
 ---
 
@@ -131,11 +142,33 @@ I basically merged the two aforementioned datasets, creating one cohesive pictur
 
 ---
 
-## 7. Insights
+## 7. Insights and My Recommendation
+
+**My Recommendation to Politicians: Target the groups that your party is not typically aligned with.**
+If you are a Dem, you know you are going to easily get certain crowds, like people of color, city dwellers, most women usually, etc. But there are certain groups that never go your way, more rural folks, white men, older people, even certain immigrant groups like Latinos sometimes can sway. Target these groups in campaigns. Winning over these groups could make the difference. 
+Similarly, for Republicans, try to win over more women, people of color, younger folks, etc. This is by the way what I believe certain conservative pundits have tried to do in recent years, like Charlie Kirk, who attempted to win over younger men and women. 
+In a country that is somehow so tight politically, winning over these untraditional groups may be the only way to win. 
 
 
 **Insight 1: There are certain demographic variables that correlate strongly with political trends.**
-FILL IN
+In querying this data, there were certain trends and correlations that I kept seeing pop up. Democratic counties are typically more educated, younger, more wealthy, more foreign, and have a bit more unemployment. I would chalk this up to the clear fact that cities and more urban population centers are typically blue, whereas rural areas are typically red, hence why election maps often look so red despite the races being very close. For example, I found that Democrat counties on average have 131000 people whereas Republican ones have about 23000. 
+
+**Insight 2: It has been said before, but more education almost always means more democratic.** 
+For Democrats this is proof of a clear difference in intelligence and critical thinking between parties, i.e. education teaches you to think and consider different perspectives. For Republicans it is proof that educational institutions turn students "woke". Naturally, more rural areas lead to less education opportunity, less exposure to others, other beliefs, etc. This would naturally lead to a more conservative worldview. 
+
+**Insight 3: Immigrants have a large effect on US politics, and this will continue to become larger and larger.**
+This goes without saying, but it is definitely influential. What we saw in 2024 was an election where Hispanics heavily swung red (despite traditionally being more democratic). And in the recent 2026 midterms, we saw a massive blue Texas win, signaling (I would guess) the reverse of 2024 happen. I state this also because with more and more immigration and intermixing, the US will become less and less white, so politicians will (and already do) try to pander to these ethnic groups (for example there are tons of Asian immigrants in California). 
+
+**Insight 4: Demographic variables also swing with each other in certain ways.**
+I not only studied the relation of demographics to politics, but also demographics to demographics. I found that education and income were very correlated (which makes obvious sense), as well as foreign born percentages and population in general (cities and more populated areas naturally have more immigration), education and foreign born percentage (a lot of immigrants stress the importance of getting a good education), and a negative correlation with age and foreign born percentage (many US communities are older and whiter, which are also typically more Republican). 
+
+**Insight 5: The US is a massive and disconnected sprawl politically, but your vote matters! Do not let them take it away.**
+I wanted to tack this on to the end to reinforce that studying these trends is very difficult. The US has 50 states, with 2 not even being connected to the mainland, as well as DC which is "kind of" a state, and territories like Puerto Rico and Guam which are also "semi" states. There are different methods of voting, voting rules, access to voting. Certain people in power (especially conservatives) have employed various methods to restrict access to voting (something also done in authoritarian states) as well as Gerrymander districts to manipulate voting results. These strategies are inherently antidemocratic, and I want to reinforce that the beauty of this nation is the fact that people have a say. To restrict this is to be anti-American and anti-progress. 
+
+Do not let people in power take away your ability to make your voice heard. 
+
+
+
 
 ---
 
