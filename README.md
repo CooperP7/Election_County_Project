@@ -57,7 +57,7 @@ This project was perhaps the most insightful, most thorough, and most interestin
 - **Primary Objective:** Identify correlations between demographics and political outcomes in US counties and states. 
 - **Secondary Objective 1:** Create interactive 21st century US electoral maps by county. 
 - **Secondary Objective 2:** Identify patterns and statistics about county swings in voting margins per election cycle. 
-- **Secondary Objective 3:** Identify which demographic groups align with which political parties/candidates. 
+- **Secondary Objective 3:** Identify how demographic variables interact and correlate with each other.
 
 ---
 
